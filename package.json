@@ -127,11 +127,11 @@
         "stylelint": "18.2.0"
     },
     "dependencies": {
-        "@babel/cli": "^8.1.4",
-        "@babel/core": "^8.1.4",
-        "@babel/preset-env": "^8.1.4",
-        "@babel/preset-react": "^8.0.1",
-        "@babel/preset-typescript": "^8.0.7",
+        "@babel/cli": "^8.1.5",
+        "@babel/core": "^8.1.5",
+        "@babel/preset-env": "^8.1.5",
+        "@babel/preset-react": "^8.1.5",
+        "@babel/preset-typescript": "^8.1.5",
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
         "@eslint/js": "^10.0.1",
         "@popperjs/core": "^2.11.8",
