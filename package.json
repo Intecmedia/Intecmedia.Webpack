@@ -148,7 +148,7 @@
         "core-js": "^3.51.0",
         "cross-env": "^10.1.0",
         "css-loader": "^7.1.5",
-        "cssnano": "^9.9.0",
+        "cssnano": "^10.0.0",
         "date-fns": "^4.4.0",
         "diagnostics-webpack-plugin": "^1.1.4",
         "eslint": "^10.16.0",
