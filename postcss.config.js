@@ -25,16 +25,12 @@ module.exports = {
                                   ]
                                 : []),
                             require('cssnano')({
-                                preset: [
-                                    'default',
-                                    {
-                                        overrideBrowserslist: ENV.BROWSERS,
-                                        discardComments: { removeAll: true },
-                                        minifyFontValues: { removeQuotes: false },
-                                        minifySelectors: { convertToIs: false },
-                                        svgo: false,
-                                    },
-                                ],
+                                browserslist: { query: ENV.BROWSERS },
+                                options: {
+                                    discardComments: { removeAll: true },
+                                    minifyFontValues: { removeQuotes: false },
+                                    minifySelectors: { convertToIs: false },
+                                },
                             }),
                         ]
                       : []), // this always last
