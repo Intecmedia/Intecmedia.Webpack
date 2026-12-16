@@ -23,13 +23,7 @@ function historyEventDecorator(type) {
             console.log(`[history-events.js] ${type}:`, arguments);
         }
         const result = Reflect.apply(origHandler, this, arguments);
-        let event;
-        if (typeof Event === 'function') {
-            event = new Event(type.toLowerCase());
-        } else {
-            event = document.createEvent('Event');
-            event.initEvent(type.toLowerCase(), true, true);
-        }
+        const event = new Event(type.toLowerCase());
         event.detail = { ...arguments };
         window.dispatchEvent(event);
         return result;
