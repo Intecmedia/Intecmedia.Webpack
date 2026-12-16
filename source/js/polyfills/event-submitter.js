@@ -10,11 +10,13 @@
 const BUTTONS_SELECTOR = 'button, input[type="button"], input[type="submit"], input[type="image"]';
 
 let lastButton;
+let submitterPatched = false;
 
 document.addEventListener(
     'click',
     (event) => {
-        lastButton = event.target?.closest(BUTTONS_SELECTOR);
+        if (!(event.target instanceof Element)) return;
+        lastButton = event.target.closest(BUTTONS_SELECTOR);
     },
     true,
 );
@@ -22,7 +24,7 @@ document.addEventListener(
 document.addEventListener(
     'submit',
     (event) => {
-        if (lastButton && event.submitter) return;
+        if (submitterPatched || (lastButton && event.submitter)) return;
         Object.defineProperty(Object.getPrototypeOf(event), 'submitter', {
             configurable: true,
             enumerable: true,
@@ -34,6 +36,7 @@ document.addEventListener(
                 });
             },
         });
+        submitterPatched = true;
     },
     true,
 );
