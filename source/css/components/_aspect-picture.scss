@@ -2,7 +2,8 @@
 // Aspect-picture component.
 //
 
-.aspect-picture {
+.aspect-picture,
+%aspect-picture {
     --aspect-width: var(--image-width, 1);
     --aspect-height: var(--image-height, 1);
     --aspect-ratio: calc((var(--aspect-height, 1) / var(--aspect-width, 1)) * 100%);
@@ -36,16 +37,19 @@
         object-fit: var(--aspect-fit, none);
     }
 
-    &--cover {
+    &--cover,
+    %aspect-picture--cover {
         --aspect-fit: cover;
     }
 
-    &--contain {
+    &--contain,
+    %aspect-picture--contain {
         --aspect-fit: contain;
     }
 
     @each $key, $ratio in $aspect-ratios {
-        &--#{$key} {
+        &--#{$key},
+        %aspect-picture--#{$key} {
             --aspect-ratio: #{$ratio};
         }
     }
