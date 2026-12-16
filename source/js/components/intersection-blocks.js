@@ -75,6 +75,7 @@ class IntersectionBlocks extends AbstractComponent {
             this.items = this.items.concat(items);
             items.forEach((target) => {
                 target.classList.add(CLASS_NAME_INIT);
+                target.addEventListener('transitionend', this.onTransitionEnd);
                 this.observer.observe(target);
             });
         }
@@ -90,6 +91,7 @@ class IntersectionBlocks extends AbstractComponent {
             this.items = this.items.filter((target) => {
                 if (items.includes(target)) {
                     this.observer.unobserve(target);
+                    target.removeEventListener('transitionend', this.onTransitionEnd);
                     return false;
                 }
                 return true;
@@ -104,37 +106,44 @@ class IntersectionBlocks extends AbstractComponent {
      */
     onIntersection(entries, observer) {
         entries.forEach((entry) => {
-            const intersectionRatio = 'intersectionRatio' in entry.target.dataset && (parseInt(entry.target.dataset.intersectionRatio, 10) || 0);
+            const target = entry.target;
+            const intersectionRatio = 'intersectionRatio' in target.dataset && (parseInt(target.dataset.intersectionRatio, 10) || 0);
 
             const isUpward = entry.boundingClientRect?.y < entry.rootBounds?.y;
             const isDownward = !isUpward;
-            entry.target.setAttribute('data-intersection-is-upward', isUpward + 0);
-            entry.target.setAttribute('data-intersection-is-downward', isDownward + 0);
+            const isUpwardAttr = isUpward ? '1' : '0';
+            const isDownwardAttr = isDownward ? '1' : '0';
+            if (target.getAttribute('data-intersection-is-upward') !== isUpwardAttr) {
+                target.setAttribute('data-intersection-is-upward', isUpwardAttr);
+            }
+            if (target.getAttribute('data-intersection-is-downward') !== isDownwardAttr) {
+                target.setAttribute('data-intersection-is-downward', isDownwardAttr);
+            }
 
             const isVisible = intersectionRatio ? entry.intersectionRatio >= intersectionRatio : entry.isIntersecting;
             const isVisibleAttr = isVisible ? '1' : '0';
-            if (entry.target.getAttribute('data-intersection-is-visible') === isVisibleAttr) {
+            if (target.getAttribute('data-intersection-is-visible') === isVisibleAttr) {
                 return;
             }
-            entry.target.setAttribute('data-intersection-is-visible', isVisibleAttr);
+            target.setAttribute('data-intersection-is-visible', isVisibleAttr);
             entry.extra = { isVisible, isUpward, isDownward };
 
             const detail = { entry };
             const event = new CustomEvent(EVENT_NAME_INTERSECTION, { detail });
-            entry.target.dispatchEvent(event);
+            target.dispatchEvent(event);
             if (VERBOSE) {
                 console.log(`[intersection-blocks] ${EVENT_NAME_INTERSECTION}`, entry.extra, entry);
             }
-            entry.target.classList.toggle(CLASS_NAME_UPWARD, isUpward);
-            entry.target.classList.toggle(CLASS_NAME_DOWNWARD, isDownward);
+            target.classList.toggle(CLASS_NAME_UPWARD, isUpward);
+            target.classList.toggle(CLASS_NAME_DOWNWARD, isDownward);
 
-            const intersectionToggle = 'intersectionToggle' in entry.target.dataset && !!parseInt(entry.target.dataset.intersectionToggle, 10);
+            const intersectionToggle = 'intersectionToggle' in target.dataset && !!parseInt(target.dataset.intersectionToggle, 10);
 
             if (intersectionToggle) {
-                entry.target.classList.toggle(CLASS_NAME_VISIBLE, isVisible);
+                target.classList.toggle(CLASS_NAME_VISIBLE, isVisible);
             } else if (isVisible) {
-                entry.target.classList.add(CLASS_NAME_VISIBLE);
-                observer.unobserve(entry.target);
+                target.classList.add(CLASS_NAME_VISIBLE);
+                observer.unobserve(target);
             }
         });
     }
@@ -153,6 +162,7 @@ class IntersectionBlocks extends AbstractComponent {
     destroy() {
         this.off('update', this.onUpdate);
         this.off('destroy', this.onDestroy);
+        this.items.forEach((target) => target.removeEventListener('transitionend', this.onTransitionEnd));
         this.observer?.disconnect();
         this.observer = null;
         this.items = [];
