@@ -6,7 +6,8 @@
  * @returns {string} - result value
  */
 export function getString(element, name, initial) {
-    return name in element.dataset ? element.dataset[name] : initial;
+    const value = element.dataset[name];
+    return value === undefined ? initial : value;
 }
 
 /**
@@ -17,7 +18,8 @@ export function getString(element, name, initial) {
  * @returns {number} - result value
  */
 export function getFloat(element, name, initial) {
-    return name in element.dataset ? parseFloat(element.dataset[name], 10) || 0 : initial;
+    const value = element.dataset[name];
+    return value === undefined ? initial : parseFloat(value) || 0;
 }
 
 /**
@@ -28,7 +30,8 @@ export function getFloat(element, name, initial) {
  * @returns {number} - result value
  */
 export function getInt(element, name, initial) {
-    return name in element.dataset ? parseInt(element.dataset[name], 10) || 0 : initial;
+    const value = element.dataset[name];
+    return value === undefined ? initial : parseInt(value, 10) || 0;
 }
 
 /**
@@ -39,7 +42,8 @@ export function getInt(element, name, initial) {
  * @returns {string} - result value
  */
 export function getJSON(element, name, initial) {
-    return name in element.dataset ? JSON.parse(element.dataset[name]) : initial;
+    const value = element.dataset[name];
+    return value === undefined ? initial : JSON.parse(value);
 }
 
 /**
@@ -50,5 +54,6 @@ export function getJSON(element, name, initial) {
  * @returns {boolean} - result value
  */
 export function getBoolean(element, name, initial) {
-    return name in element.dataset ? Boolean(JSON.parse(element.dataset[name])) : initial;
+    const value = element.dataset[name];
+    return value === undefined ? initial : Boolean(JSON.parse(value));
 }
