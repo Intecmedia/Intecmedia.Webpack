@@ -19,6 +19,8 @@ class ScrollbarWidth extends AbstractComponent {
         super(options);
 
         this.onResize = this.onResize.bind(this);
+
+        this.frame = null;
     }
 
     /**
@@ -39,6 +41,11 @@ class ScrollbarWidth extends AbstractComponent {
      * Remove events.
      */
     destroy() {
+        if (this.frame) {
+            cancelAnimationFrame(this.frame);
+            this.frame = null;
+        }
+
         this.observer?.disconnect();
         this.observer = null;
 
@@ -49,7 +56,11 @@ class ScrollbarWidth extends AbstractComponent {
      * Resize-event handler.
      */
     onResize() {
-        this.updateWidth();
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+            this.frame = null;
+            this.updateWidth();
+        });
     }
 
     /**
