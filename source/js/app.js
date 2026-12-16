@@ -39,6 +39,10 @@ const domReady = () => {
     document.removeEventListener('DOMContentLoaded', domReady);
     app.init();
 };
-document.addEventListener('DOMContentLoaded', domReady);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', domReady);
+} else {
+    app.init();
+}
 
 export default app;
