@@ -6,37 +6,60 @@ const scriptLoadMap = {};
  * @returns {Promise<HTMLScriptElement>} The loaded script
  */
 export default function loadScript(src) {
-    return new Promise((resolve, reject) => {
+    if (src in scriptLoadMap) {
+        return scriptLoadMap[src];
+    }
+
+    const promise = new Promise((resolve, reject) => {
         const existsScript = document.querySelector(`script[src='${src}']`);
         if (existsScript instanceof HTMLScriptElement) {
-            if (src in scriptLoadMap) {
+            if (existsScript.dataset.jsLoaded === 'true') {
                 resolve(existsScript);
-            } else {
-                existsScript.addEventListener('load', () => {
-                    scriptLoadMap[src] = true;
-                    resolve(existsScript);
-                });
-                existsScript.addEventListener('error', (errorEvent) => {
-                    reject(errorEvent);
-                });
+                return;
             }
-
+            existsScript.addEventListener(
+                'load',
+                () => {
+                    existsScript.dataset.jsLoaded = 'true';
+                    resolve(existsScript);
+                },
+                { once: true },
+            );
+            existsScript.addEventListener(
+                'error',
+                (errorEvent) => {
+                    delete scriptLoadMap[src];
+                    reject(errorEvent);
+                },
+                { once: true },
+            );
             return existsScript;
         }
 
         const scriptElement = document.createElement('script');
-        scriptElement.addEventListener('load', () => {
-            scriptLoadMap[src] = true;
-            resolve(scriptElement);
-        });
-        scriptElement.addEventListener('error', (errorEvent) => {
-            reject(errorEvent);
-        });
+        scriptElement.addEventListener(
+            'load',
+            () => {
+                scriptElement.dataset.jsLoaded = 'true';
+                resolve(scriptElement);
+            },
+            { once: true },
+        );
+        scriptElement.addEventListener(
+            'error',
+            (errorEvent) => {
+                delete scriptLoadMap[src];
+                reject(errorEvent);
+            },
+            { once: true },
+        );
         scriptElement.type = 'text/javascript';
         scriptElement.src = src;
         scriptElement.async = true;
         document.body.appendChild(scriptElement);
-
         return scriptElement;
     });
+
+    scriptLoadMap[src] = promise;
+    return promise;
 }
