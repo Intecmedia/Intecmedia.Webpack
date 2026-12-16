@@ -27,6 +27,8 @@ class ViewportHeight extends AbstractComponent {
         this.endTrigger = debounce(() => {
             window.dispatchEvent(this.endEvent);
         }, RESIZE_DEBOUNCE);
+
+        this.frame = null;
     }
 
     /**
@@ -51,6 +53,12 @@ class ViewportHeight extends AbstractComponent {
      * Remove events.
      */
     destroy() {
+        if (this.frame) {
+            cancelAnimationFrame(this.frame);
+            this.frame = null;
+        }
+        this.endTrigger.cancel();
+
         this.observer?.disconnect();
         this.observer = null;
 
@@ -79,7 +87,11 @@ class ViewportHeight extends AbstractComponent {
      * Resize-event handler.
      */
     onResize() {
-        this.updateHeight();
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+            this.frame = null;
+            this.updateHeight();
+        });
         this.endTrigger();
     }
 }
