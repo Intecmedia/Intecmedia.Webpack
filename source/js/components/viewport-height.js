@@ -64,17 +64,14 @@ class ViewportHeight extends AbstractComponent {
      * Update height.
      */
     updateHeight() {
-        const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-        const vh = (height * 0.01).toFixed(4);
-        document.documentElement.style.setProperty('--vh', `${vh}px`);
-
+        const vh = ((window.visualViewport ? window.visualViewport.height : window.innerHeight) * 0.01).toFixed(4);
         const lvh = (this.fixedBlock.clientHeight * 0.01).toFixed(4);
-        document.documentElement.style.setProperty('--lvh', `${lvh}px`);
-
         const svh = (document.documentElement.clientHeight * 0.01).toFixed(4);
-        document.documentElement.style.setProperty('--svh', `${svh}px`);
-
         const dvh = (window.innerHeight * 0.01).toFixed(4);
+
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+        document.documentElement.style.setProperty('--lvh', `${lvh}px`);
+        document.documentElement.style.setProperty('--svh', `${svh}px`);
         document.documentElement.style.setProperty('--dvh', `${dvh}px`);
     }
 
