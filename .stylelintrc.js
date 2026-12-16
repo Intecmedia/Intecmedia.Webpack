@@ -40,6 +40,7 @@ module.exports = deepMerge({}, sharedConfig, {
                         '^(svg|picture|img|iframe|video|option|optgroup|canvas)\\.?',
                         '#\\{\\$[a-zA-Z][a-zA-Z-\\d]*\\}',
                         '\\.(active|fade|hide|hiding|show|showing|disabled|collapse|collapsed|collapsing|cke_editable)',
+                        '^%', // scss extend placeholder
                     ],
                     'implicitComponents': ['source/css/components/**/*.scss', 'source/css/layout/**/*.scss', 'source/css/pages/**/*.scss'],
                     'preset': 'bem',
