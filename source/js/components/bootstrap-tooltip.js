@@ -22,8 +22,7 @@ const allowList = {
 };
 
 const initTooltips = (container) => {
-    const items = [...container.querySelectorAll(':not(.is-tooltip-init)[data-bs-toggle="tooltip"]')];
-    items.forEach((item) => {
+    container.querySelectorAll('[data-bs-toggle="tooltip"]:not(.is-tooltip-init)').forEach((item) => {
         item.classList.add('is-tooltip-init');
         const instance = BootstrapTooltip.getOrCreateInstance(item, {
             allowList: allowList,
@@ -33,8 +32,7 @@ const initTooltips = (container) => {
 };
 
 const destroyTooltips = (container) => {
-    const items = [...container.querySelectorAll('.is-tooltip-init[data-bs-toggle="tooltip"]')];
-    items.forEach((item) => {
+    container.querySelectorAll('[data-bs-toggle="tooltip"].is-tooltip-init').forEach((item) => {
         item.classList.remove('is-tooltip-init');
         const instance = BootstrapTooltip.getInstance(item);
         instance?.dispose();

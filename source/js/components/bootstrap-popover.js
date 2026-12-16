@@ -23,8 +23,7 @@ const allowList = {
 };
 
 const initPopovers = (container) => {
-    const items = [...container.querySelectorAll(':not(.is-popover-init)[data-bs-toggle="popover"]')];
-    items.forEach((item) => {
+    container.querySelectorAll('[data-bs-toggle="popover"]:not(.is-popover-init)').forEach((item) => {
         item.classList.add('is-popover-init');
         const instance = BootstrapPopover.getOrCreateInstance(item, {
             allowList: allowList,
@@ -34,8 +33,7 @@ const initPopovers = (container) => {
 };
 
 const destroyPopovers = (container) => {
-    const items = [...container.querySelectorAll('.is-popover-init[data-bs-toggle="popover"]')];
-    items.forEach((item) => {
+    container.querySelectorAll('[data-bs-toggle="popover"].is-popover-init').forEach((item) => {
         item.classList.remove('is-popover-init');
         const instance = BootstrapPopover.getInstance(item);
         instance?.dispose();
