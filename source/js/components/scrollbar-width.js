@@ -70,10 +70,10 @@ class ScrollbarWidth extends AbstractComponent {
      * Update width.
      */
     updateWidth() {
-        const scrollbarWidth = `${this.helper.getWidth().toFixed(4)}px`;
+        const scrollbarWidth = this.helper.getWidth().toFixed(4);
         if (this.lastWidth !== scrollbarWidth) {
             this.lastWidth = scrollbarWidth;
-            document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth);
+            document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
         }
     }
 }
