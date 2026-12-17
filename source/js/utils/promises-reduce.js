@@ -5,7 +5,12 @@
  * @returns {object} - promise result
  */
 export function promisesReduce(promises, reducer) {
-    return promises.reduce((promise, index) => promise.then(() => reducer(index)), Promise.resolve());
+    let promise = Promise.resolve();
+    for (let index = 0; index < promises.length; index++) {
+        const value = promises[index];
+        promise = promise.then(() => reducer(value));
+    }
+    return promise;
 }
 
 export default promisesReduce;
