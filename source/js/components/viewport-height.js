@@ -5,9 +5,6 @@
  * --------------------------------------------------------------------------
  */
 import AbstractComponent from '~/components/abstract';
-import { debounce } from '~/utils/tickers';
-
-const RESIZE_DEBOUNCE = 200;
 
 /**
  * Calc visual viewport height.
@@ -22,11 +19,6 @@ class ViewportHeight extends AbstractComponent {
         super(options);
 
         this.onResize = this.onResize.bind(this);
-
-        this.endEvent = new CustomEvent('resize.end');
-        this.endTrigger = debounce(() => {
-            window.dispatchEvent(this.endEvent);
-        }, RESIZE_DEBOUNCE);
 
         this.frame = null;
         this.lastVh = null;
@@ -61,41 +53,46 @@ class ViewportHeight extends AbstractComponent {
             cancelAnimationFrame(this.frame);
             this.frame = null;
         }
-        this.endTrigger.cancel();
 
-        this.observer?.disconnect();
-        this.observer = null;
+        if (this.observer) {
+            this.observer.disconnect();
+            this.observer = null;
+        }
 
         window.removeEventListener('resize', this.onResize);
 
-        this.fixedBlock?.remove();
-        this.fixedBlock = null;
+        if (this.fixedBlock) {
+            this.fixedBlock.remove();
+            this.fixedBlock = null;
+        }
     }
 
     /**
      * Update height.
      */
     updateHeight() {
+        const root = document.documentElement;
+        const style = root.style;
         const vh = ((window.visualViewport ? window.visualViewport.height : window.innerHeight) * 0.01).toFixed(4);
         const lvh = (this.fixedBlock.clientHeight * 0.01).toFixed(4);
-        const svh = (document.documentElement.clientHeight * 0.01).toFixed(4);
+        const svh = (root.clientHeight * 0.01).toFixed(4);
         const dvh = (window.innerHeight * 0.01).toFixed(4);
 
         if (this.lastVh !== vh) {
             this.lastVh = vh;
-            document.documentElement.style.setProperty('--vh', `${vh}px`);
+            style.setProperty('--vh', `${vh}px`);
         }
         if (this.lastLvh !== lvh) {
             this.lastLvh = lvh;
-            document.documentElement.style.setProperty('--lvh', `${lvh}px`);
+            style.setProperty('--lvh', `${lvh}px`);
         }
         if (this.lastSvh !== svh) {
             this.lastSvh = svh;
-            document.documentElement.style.setProperty('--svh', `${svh}px`);
+            style.setProperty('--svh', `${svh}px`);
         }
         if (this.lastDvh !== dvh) {
             this.lastDvh = dvh;
-            document.documentElement.style.setProperty('--dvh', `${dvh}px`);
+            style.setProperty('--dvh', `${dvh}px`);
         }
     }
 
@@ -108,7 +105,6 @@ class ViewportHeight extends AbstractComponent {
             this.frame = null;
             this.updateHeight();
         });
-        this.endTrigger();
     }
 }
 
