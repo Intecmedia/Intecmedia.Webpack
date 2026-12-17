@@ -24,7 +24,7 @@ export default class AbstractApp {
             throw new TypeError('Cannot construct AbstractApp instances directly');
         }
         this.options = options;
-        this.components = {};
+        this.components = Object.create(null);
         this.lastId = 0;
     }
 
@@ -143,7 +143,7 @@ export default class AbstractApp {
                     throw new TypeError(`Class ${name} should be instance of AbstractComponent.`);
                 }
                 if (!(name in this.components)) {
-                    this.components[name] = {};
+                    this.components[name] = Object.create(null);
                 }
                 this.components[name][id] = component;
                 newComponents.push(component);
