@@ -1,25 +1,16 @@
 /**
  * Get transform translate.
  * @param {HTMLElement} element - html element
- * @returns {object} - x and y
+ * @returns {{x: number, y: number}} - x and y
  */
 export default function getTransformTranslate(element) {
-    const translate = { x: 0, y: 0 };
     const { transform } = window.getComputedStyle(element);
-    if (!transform || transform === 'none') return translate;
-
-    const start = transform.indexOf('(');
-    const end = transform.lastIndexOf(')');
-    if (start === -1 || end <= start) return translate;
-
-    const matrixType = transform.slice(0, start);
-    const offset = matrixType === 'matrix3d' ? 12 : matrixType === 'matrix' ? 4 : -1;
-    if (offset === -1) return translate;
-
-    const matrixArray = transform.slice(start + 1, end).split(',');
-    if (matrixArray.length > offset + 1) {
-        translate.x = parseFloat(matrixArray[offset]) || 0;
-        translate.y = parseFloat(matrixArray[offset + 1]) || 0;
+    if (!transform || transform === 'none') {
+        return { x: 0, y: 0 };
     }
-    return translate;
+
+    // Native DOMMatrix parsing avoids manual string splitting and per-axis
+    // parseFloat calls; it also handles `matrix` and `matrix3d` alike.
+    const matrix = new DOMMatrix(transform);
+    return { x: matrix.m41, y: matrix.m42 };
 }
