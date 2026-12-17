@@ -21,6 +21,7 @@ class ScrollbarWidth extends AbstractComponent {
         this.onResize = this.onResize.bind(this);
 
         this.frame = null;
+        this.lastWidth = null;
     }
 
     /**
@@ -50,6 +51,8 @@ class ScrollbarWidth extends AbstractComponent {
         this.observer = null;
 
         window.removeEventListener('resize', this.onResize);
+
+        this.lastWidth = null;
     }
 
     /**
@@ -67,8 +70,11 @@ class ScrollbarWidth extends AbstractComponent {
      * Update width.
      */
     updateWidth() {
-        var scrollbarWidth = this.helper.getWidth().toFixed(4);
-        document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+        const scrollbarWidth = `${this.helper.getWidth().toFixed(4)}px`;
+        if (this.lastWidth !== scrollbarWidth) {
+            this.lastWidth = scrollbarWidth;
+            document.documentElement.style.setProperty('--scrollbar-width', scrollbarWidth);
+        }
     }
 }
 
