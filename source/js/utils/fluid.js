@@ -8,14 +8,13 @@
  * @returns {number} - result number
  */
 export function fluidValue(value, minValue, maxValue, minRange, maxRange) {
-    let result = minValue;
     if (value <= minRange) {
-        result = minValue + ((maxValue - minValue) * (value - minRange)) / (maxRange - minRange);
+        return minValue;
     }
     if (value >= maxRange) {
-        result = maxValue;
+        return maxValue;
     }
-    return result;
+    return minValue + ((maxValue - minValue) * (value - minRange)) / (maxRange - minRange);
 }
 
 /**
