@@ -1,4 +1,4 @@
-const scriptLoadMap = {};
+const scriptLoadMap = Object.create(null);
 
 /**
  * Load an script from a given URL
