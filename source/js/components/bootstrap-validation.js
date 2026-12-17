@@ -9,6 +9,10 @@ import AbstractComponent from '~/components/abstract';
 
 const INPUT_SELECTOR = 'input:not(.no-validate), textarea:not(.no-validate), select:not(.no-validate)';
 
+// Cache each input's `.invalid-feedback`/`.invalid-tooltip` sibling so the
+// `nextElementSibling` walk does not run on every keystroke.
+const feedbackCache = new WeakMap();
+
 /**
  * Bootstrap forms validation.
  */
@@ -128,18 +132,20 @@ export default class BootstrapValidation extends AbstractComponent {
             input.setAttribute('aria-invalid', 'true');
         }
 
-        const invalid = (() => {
+        let invalid = feedbackCache.get(input);
+        if (invalid === undefined) {
             let sibling = input.nextElementSibling;
             while (sibling) {
                 if (sibling.classList.contains('invalid-feedback') || sibling.classList.contains('invalid-tooltip')) {
-                    return sibling;
+                    invalid = sibling;
+                    break;
                 }
                 sibling = sibling.nextElementSibling;
             }
-            return null;
-        })();
+            feedbackCache.set(input, invalid || null);
+        }
 
-        if (invalid) {
+        if (invalid && invalid.textContent !== input.validationMessage) {
             invalid.textContent = input.validationMessage;
         }
     }
