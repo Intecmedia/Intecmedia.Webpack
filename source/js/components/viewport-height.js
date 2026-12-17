@@ -29,6 +29,10 @@ class ViewportHeight extends AbstractComponent {
         }, RESIZE_DEBOUNCE);
 
         this.frame = null;
+        this.lastVh = null;
+        this.lastLvh = null;
+        this.lastSvh = null;
+        this.lastDvh = null;
     }
 
     /**
@@ -77,10 +81,22 @@ class ViewportHeight extends AbstractComponent {
         const svh = (document.documentElement.clientHeight * 0.01).toFixed(4);
         const dvh = (window.innerHeight * 0.01).toFixed(4);
 
-        document.documentElement.style.setProperty('--vh', `${vh}px`);
-        document.documentElement.style.setProperty('--lvh', `${lvh}px`);
-        document.documentElement.style.setProperty('--svh', `${svh}px`);
-        document.documentElement.style.setProperty('--dvh', `${dvh}px`);
+        if (this.lastVh !== vh) {
+            this.lastVh = vh;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        if (this.lastLvh !== lvh) {
+            this.lastLvh = lvh;
+            document.documentElement.style.setProperty('--lvh', `${lvh}px`);
+        }
+        if (this.lastSvh !== svh) {
+            this.lastSvh = svh;
+            document.documentElement.style.setProperty('--svh', `${svh}px`);
+        }
+        if (this.lastDvh !== dvh) {
+            this.lastDvh = dvh;
+            document.documentElement.style.setProperty('--dvh', `${dvh}px`);
+        }
     }
 
     /**
